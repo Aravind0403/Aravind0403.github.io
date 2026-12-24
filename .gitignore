@@ -1,2 +1,4 @@
 _site/
 .claude/
+.DS_Store
+.jekyll-cache/

@@ -1,7 +1,17 @@
 ---
 layout: post
 title: "Wiring Ants Into Kubernetes"
+description: "Deploying the ACO-Adaptive scheduler as a Kubernetes scheduler extender with per-tenant pheromone tables and EMA spike prediction."
 date: 2026-07-01
+image: /assets/images/wiring_ants.png
+hardware: "Simulated 6-node K8s · Alibaba 2018 Trace"
+dossier: https://anavindlabs.com/research.html#kube-sentinel
+github: https://github.com/Aravind0403/ACO_Platform_Extension
+badges:
+  - kind: measured
+    label: "Local Demo"
+  - kind: modeled
+    label: "Alibaba Trace"
 ---
 
 ![Wiring Ants Into Kubernetes banner](/assets/images/wiring_ants.png)

@@ -1,7 +1,15 @@
 ---
 layout: post
 title: "Know Your Blast Radius Before You Deploy: Introducing Ripple"
+description: "Mapping implicit microservice dependencies locally with Tree-sitter AST parsing, cross-layer manifest linking, and structured LLM fallback."
 date: 2026-07-12
+image: /assets/images/ripple_banner.png
+hardware: "Apple Silicon (Local)"
+dossier: https://anavindlabs.com/research.html#servicescope
+github: https://github.com/Aravind0403/ServiceScope-v2/tree/product_semiversion
+badges:
+  - kind: measured
+    label: "F1=1.000 Benchmarks"
 ---
 
 ![Introducing Ripple Banner](/assets/images/ripple_banner.png)

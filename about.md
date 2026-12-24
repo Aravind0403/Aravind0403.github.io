@@ -2,9 +2,10 @@
 layout: about
 title: About
 permalink: /about/
+description: "Founder & LLM Inference / ML Infrastructure Engineer at Anavind Labs. Seven years across Microsoft and Amazon building distributed systems and ML serving infrastructure."
 ---
 
-I work on distributed systems, platform infrastructure, and reliability engineering. Seven years across Microsoft R&D India and Amazon Development Centre, building the kind of systems that are boring in the best possible way — ones that handle load quietly and fail gracefully.
+I am the founder of **[Anavind Labs](https://anavindlabs.com/)**, an independent systems research practice focused on LLM serving, disaggregated KV-cache infrastructure, and GPU cluster scheduling. Seven years across Microsoft R&D India and Amazon Development Centre, building the kind of systems that are boring in the best possible way — ones that handle load quietly and fail gracefully.
 
 My research sits at the boundary between scheduling theory and what the infrastructure can actually do at runtime.
 
@@ -12,10 +13,14 @@ My research sits at the boundary between scheduling theory and what the infrastr
 
 **[Clairvoyant](https://arxiv.org/abs/2606.07248)** is a drop-in scheduling proxy for serial LLM backends — Ollama, llama.cpp — that reduces short-request P50 latency by 70–76% under burst conditions without modifying the backend. The core finding is an empirical inversion: under FCFS, short requests accumulate higher queue-wait P50 (20.28s) than long requests (15.20s), despite shorter service time — a direct signature of head-of-line blocking. On hardware where KV-cache continuous batching isn't feasible, the admission queue is the only schedulable point; Clairvoyant exploits it with a 19-feature XGBoost classifier running at 0.029ms P99.
 
-This blog is where I write about what the benchmarks miss.
+For structured system dossiers, hardware baselines, and upstream vLLM/SGLang contributions, see **[anavindlabs.com](https://anavindlabs.com/)** ([Research Dossiers](https://anavindlabs.com/research.html) · [Upstream PRs](https://anavindlabs.com/upstream.html) · [Benchmarks & Provenance](https://anavindlabs.com/benchmarks.html)).
+
+This blog is where I write about what the benchmarks miss — the failure modes, edge cases, and lessons from live runs.
 
 ---
 
+*Lab: [anavindlabs.com](https://anavindlabs.com/)*  
 *GitHub: [Aravind0403](https://github.com/Aravind0403)*  
+*LinkedIn: [aravind-sundaresan](https://www.linkedin.com/in/aravind-sundaresan/)*  
 *arXiv: [2606.07248](https://arxiv.org/abs/2606.07248)*  
-*Email: aravindsharma20@gmail.com*
+*Email: [aravind@anavindlabs.com](mailto:aravind@anavindlabs.com)*

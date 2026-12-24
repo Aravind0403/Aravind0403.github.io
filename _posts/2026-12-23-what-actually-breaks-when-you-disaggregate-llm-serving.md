@@ -2,7 +2,19 @@
 layout: post
 title: "What Actually Breaks When You Disaggregate LLM Serving"
 subtitle: "Three lessons I learned the hard way—inspired by Callosum’s unusually honest Arbor I–III posts."
+description: "Three failure-hygiene lessons from vLLM, SGLang, and Kubernetes when disaggregated LLM serving crosses saturation, aborts mid-flight, or drops a KV handoff."
 date: 2026-12-23
+image: /assets/images/three_failure_hygiene_rules.png
+hardware: "RTX 4090 · B300 · GKE (3-node)"
+dossier: https://anavindlabs.com/research.html#heterodisagg
+github: https://github.com/Aravind0403/HeteroDisagg
+badges:
+  - kind: measured
+    label: "Measured Silicon"
+  - kind: merged
+    label: "vLLM #65159 Merged"
+  - kind: negative
+    label: "Disclosed Trade-Offs"
 ---
 
 Most infrastructure blog posts only show the good graphs. You see the clean frontier, the `3×` speedup, the happy path—and you’re left guessing what happened at 2 AM when traffic spiked or a worker died.

@@ -1,4 +1,5 @@
 title: Aravind Sundaresan
-description: Writing on distributed systems, infrastructure, and ML serving.
+description: Writing on distributed systems, LLM serving infrastructure, and what actually breaks at runtime.
+url: https://aravind0403.github.io
 permalink: /:title/
 future: true

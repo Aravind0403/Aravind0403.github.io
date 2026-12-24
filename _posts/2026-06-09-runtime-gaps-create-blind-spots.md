@@ -1,7 +1,15 @@
 ---
 layout: post
 title: "Runtime Gaps Create Blind Spots"
+description: "Measuring an end-to-end LLM pipeline on a 16GB M1 against a 128GB DGX Spark baseline—and why the runtime changes the bottleneck class."
 date: 2026-06-09
+image: /assets/images/runtime_gaps.png
+hardware: "Apple M1 16GB · RTX 4090"
+paper: https://arxiv.org/abs/2606.07248
+dossier: https://anavindlabs.com/research.html#clairvoyant
+badges:
+  - kind: measured
+    label: "Measured Silicon"
 ---
 
 vLLM solves head-of-line blocking by design. Most hardware can't run vLLM. That gap has consequences — and they don't show up in benchmarks on 128GB machines.

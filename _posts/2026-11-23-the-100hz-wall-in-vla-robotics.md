@@ -1,7 +1,14 @@
 ---
 layout: post
 title: "The 100 Hz Boundary: Action-Chunk Execution Under Inference Delays in Genesis World"
+description: "Studying action-chunk buffer starvation, trajectory alignment, and fallback behavior under injected inference delays in Genesis World."
 date: 2026-11-23
+image: /assets/images/genesis_kinetics_rollout.gif
+hardware: "Genesis World v1.4.7 · Franka Panda"
+github: https://github.com/Aravind0403/Genesis-Kinetics
+badges:
+  - kind: modeled
+    label: "Simulation Testbed"
 ---
 
 ![Genesis-Kinetics Rollout](/assets/images/genesis_kinetics_rollout.gif)

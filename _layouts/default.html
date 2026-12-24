@@ -3,93 +3,254 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
-{% if page.description %}<meta name="description" content="{{ page.description }}">{% elsif site.description %}<meta name="description" content="{{ site.description }}">{% endif %}
+{% assign meta_title = site.title %}
+{% if page.title %}{% assign meta_title = page.title | append: " · " | append: site.title %}{% endif %}
+{% assign meta_desc = page.description | default: site.description %}
+{% if page.image %}
+  {% if page.image contains '://' %}
+    {% assign meta_image = page.image %}
+  {% else %}
+    {% assign meta_image = page.image | absolute_url %}
+  {% endif %}
+{% else %}
+  {% assign meta_image = "https://anavindlabs.com/assets/anavind-linkedin-banner.png" %}
+{% endif %}
+<title>{{ meta_title }}</title>
+<meta name="description" content="{{ meta_desc | escape }}">
+<meta name="author" content="Aravind Sundaresan">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }} Feed" href="{{ '/feed.xml' | absolute_url }}">
+
+<!-- Open Graph / LinkedIn / Slack / Discord -->
+<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+<meta property="og:description" content="{{ meta_desc | escape }}">
+<meta property="og:image" content="{{ meta_image }}">
+{% if page.date %}<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">{% endif %}
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="{{ page.url | absolute_url }}">
+<meta name="twitter:title" content="{{ page.title | default: site.title | escape }}">
+<meta name="twitter:description" content="{{ meta_desc | escape }}">
+<meta name="twitter:image" content="{{ meta_image }}">
+
+<!-- Structured Data (JSON-LD) -->
+<script type="application/ld+json">
+{% if page.layout == 'post' %}
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ meta_desc | jsonify }},
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "image": {{ meta_image | jsonify }},
+  "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
+  "author": {
+    "@type": "Person",
+    "name": "Aravind Sundaresan",
+    "url": "https://anavindlabs.com",
+    "sameAs": [
+      "https://github.com/Aravind0403",
+      "https://www.linkedin.com/in/aravind-sundaresan/",
+      "https://anavindlabs.com"
+    ]
+  }
+}
+{% else %}
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Aravind Sundaresan",
+  "url": {{ site.url | jsonify }},
+  "jobTitle": "Founder & LLM Inference / ML Infrastructure Engineer",
+  "affiliation": {
+    "@type": "Organization",
+    "name": "Anavind Labs",
+    "url": "https://anavindlabs.com"
+  },
+  "sameAs": [
+    "https://github.com/Aravind0403",
+    "https://www.linkedin.com/in/aravind-sundaresan/",
+    "https://anavindlabs.com"
+  ]
+}
+{% endif %}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #1e1e2e;
-  --surface: #313244;
-  --rule: #45475a;
-  --text: #cdd6f4;
-  --muted: #a6adc8;
-  --accent: #94e2d5;
-  --accent-warm: #f9e2af;
-  --accent-violet: #cba6f7;
-  --code-bg: #313244;
-  --shell-max: 1320px;
+  /* Archival Warm Paper tokens — unified with anavindlabs.com */
+  --bg: #fbfaf8;
+  --surface: #f5f3ef;
+  --surface-card: #ffffff;
+  --rule: rgba(20, 18, 15, 0.13);
+  --rule-strong: rgba(20, 18, 15, 0.24);
+  --text: #17191b;
+  --text-secondary: #40464c;
+  --muted: #5a626a;
+  --accent: #0b6674;
+  --accent-bg: rgba(11, 102, 116, 0.08);
+  --accent-border: rgba(11, 102, 116, 0.28);
+  --modeled: #855506;
+  --modeled-bg: rgba(133, 85, 6, 0.09);
+  --modeled-border: rgba(133, 85, 6, 0.32);
+  --negative: #a83a2c;
+  --negative-bg: rgba(168, 58, 44, 0.07);
+  --negative-border: rgba(168, 58, 44, 0.26);
+  --merged: #2c6e45;
+  --merged-bg: rgba(44, 110, 69, 0.08);
+  --merged-border: rgba(44, 110, 69, 0.28);
+  --code-bg: #f1eee8;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  --shell-max: 1260px;
 }
 * { box-sizing: border-box; }
 html { background: var(--bg); scroll-behavior: smooth; scrollbar-gutter: stable; }
 body {
   margin: 0; background: var(--bg); color: var(--text);
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 17px; line-height: 1.7;
+  font-family: var(--font-sans);
+  font-size: 16.5px; line-height: 1.72;
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
-.site-nav { border-bottom: 1px solid var(--rule); }
+.site-nav {
+  border-bottom: 1px solid var(--rule);
+  background: rgba(251, 250, 248, 0.92);
+  backdrop-filter: blur(8px);
+  position: sticky; top: 0; z-index: 20;
+}
 .site-nav-inner {
-  max-width: var(--shell-max); margin: 0 auto; padding: 1rem 2rem;
+  max-width: var(--shell-max); margin: 0 auto; padding: 0.9rem 2rem;
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   font-size: 0.875rem;
 }
-.site-nav .brand { color: var(--text); font-weight: 600; text-decoration: none; border-bottom: none; letter-spacing: -0.01em; }
+.site-nav .brand {
+  color: var(--text); font-weight: 600; text-decoration: none; border-bottom: none;
+  letter-spacing: -0.015em; display: inline-flex; align-items: center; gap: 0.55rem;
+}
 .site-nav .brand:hover { color: var(--accent); }
-.site-nav .nav-links { display: flex; gap: 1rem; align-items: center; }
-.site-nav .nav-links a { color: var(--muted); text-decoration: none; border-bottom: none; display: inline-flex; align-items: center; }
+.brand-sub {
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
+  color: var(--muted); padding: 0.1rem 0.45rem; border-radius: 4px;
+  border: 1px solid var(--rule); background: var(--surface);
+  letter-spacing: 0.02em; text-transform: uppercase;
+}
+.site-nav .nav-links { display: flex; gap: 1.15rem; align-items: center; flex-wrap: wrap; }
+.site-nav .nav-links a {
+  color: var(--text-secondary); text-decoration: none; border-bottom: none;
+  display: inline-flex; align-items: center; font-weight: 500; transition: color 0.15s;
+}
 .site-nav .nav-links a:hover { color: var(--accent); }
-.nav-icon { width: 19px; height: 19px; fill: currentColor; display: block; }
+.nav-ext { font-family: var(--font-mono); font-size: 0.78em; margin-left: 0.2rem; opacity: 0.7; }
+.nav-icon { width: 18px; height: 18px; fill: currentColor; display: block; }
 .page { max-width: var(--shell-max); margin: 0 auto; padding: 0 2rem; }
 @media (max-width: 700px) {
-  .site-nav-inner { padding: 0.85rem 1.25rem; }
+  .site-nav-inner { padding: 0.8rem 1.25rem; }
+  .brand-sub { display: none; }
+  .site-nav .nav-links { gap: 0.85rem; }
   .page { padding: 0 1.25rem; }
 }
-h1 { font-size: 2.5rem; line-height: 1.15; margin: 0 0 0.5rem; font-weight: 700; letter-spacing: -0.025em; }
-h2 { font-size: 1.875rem; line-height: 1.2; margin: 4rem 0 1.25rem; font-weight: 700; letter-spacing: -0.015em; color: var(--text); scroll-margin-top: 2rem; }
+h1 { font-size: 2.35rem; line-height: 1.16; margin: 0 0 0.65rem; font-weight: 700; letter-spacing: -0.025em; color: var(--text); }
+h2 { font-size: 1.65rem; line-height: 1.24; margin: 3.25rem 0 1.1rem; font-weight: 700; letter-spacing: -0.015em; color: var(--text); scroll-margin-top: 4.5rem; }
 h2:first-child { margin-top: 0; }
-h3 { font-size: 1.25rem; margin: 2.75rem 0 1rem; font-weight: 600; color: var(--accent); scroll-margin-top: 2rem; }
-h4 { font-size: 1.0625rem; margin: 2rem 0 0.75rem; font-weight: 600; color: var(--accent-warm); }
-p { margin: 0 0 1.25rem; }
+h3 { font-size: 1.2rem; margin: 2.35rem 0 0.85rem; font-weight: 600; color: var(--accent); scroll-margin-top: 4.5rem; }
+h4 { font-size: 1.02rem; margin: 1.75rem 0 0.65rem; font-weight: 600; color: var(--text); }
+p { margin: 0 0 1.2rem; color: var(--text-secondary); }
 p strong, li strong { color: var(--text); font-weight: 600; }
-em { color: var(--muted); font-style: italic; }
-ul, ol { margin: 0 0 1.25rem; padding-left: 1.25rem; }
-li { margin: 0 0 0.625rem; }
-a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(148,226,213,0.3); transition: border-color 0.15s; }
+em { color: var(--text-secondary); font-style: italic; }
+ul, ol { margin: 0 0 1.25rem; padding-left: 1.35rem; color: var(--text-secondary); }
+li { margin: 0 0 0.55rem; }
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-border); transition: border-color 0.15s, color 0.15s; }
 a:hover { border-bottom-color: var(--accent); }
-hr { border: none; border-top: 1px solid var(--rule); margin: 3rem 0; }
+hr { border: none; border-top: 1px solid var(--rule); margin: 2.75rem 0; }
 code {
-  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.875em;
-  background: var(--code-bg); padding: 0.125rem 0.4rem; border-radius: 4px;
-  color: var(--accent); border: 1px solid var(--rule);
+  font-family: var(--font-mono); font-size: 0.85em;
+  background: var(--code-bg); padding: 0.12rem 0.36rem; border-radius: 4px;
+  color: var(--text); border: 1px solid var(--rule);
 }
-pre { background: #181825; border: 1px solid var(--rule); border-radius: 8px; padding: 1.25rem; overflow-x: auto; margin: 0 0 1.5rem; }
-pre code { background: none; border: none; padding: 0; font-size: 0.875rem; color: #a6adc8; }
-blockquote { margin: 1.5rem 0; padding: 0.75rem 1rem 0.75rem 1.25rem; border-left: 3px solid var(--accent-violet); background: rgba(203,166,247,0.05); border-radius: 0 6px 6px 0; }
-blockquote p { margin: 0; color: var(--muted); font-style: italic; }
-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9375rem; }
-th, td { text-align: left; padding: 0.6rem 0.875rem; border-bottom: 1px solid var(--rule); }
-thead th { background: var(--surface); font-weight: 600; font-size: 0.8125rem; letter-spacing: 0.02em; color: var(--text); }
-tbody tr:hover td { background: rgba(255,255,255,0.02); }
-.subtitle { color: var(--muted); font-size: 1.0625rem; margin: 0 0 1rem; }
-.meta { color: var(--muted); font-size: 0.875rem; margin: 0; letter-spacing: 0.02em; }
-.lede { font-size: 1.1875rem; line-height: 1.6; }
+pre {
+  background: #f5f3ef; border: 1px solid var(--rule-strong); border-radius: 6px;
+  padding: 1.1rem 1.25rem; overflow-x: auto; margin: 0 0 1.5rem; line-height: 1.55;
+}
+pre code { background: none; border: none; padding: 0; font-size: 0.84rem; color: var(--text); }
+blockquote {
+  margin: 1.5rem 0; padding: 0.85rem 1.1rem 0.85rem 1.25rem;
+  border-left: 3px solid var(--accent); background: var(--surface);
+  border-radius: 0 6px 6px 0;
+}
+blockquote p { margin: 0; color: var(--text); }
+table {
+  width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.92rem;
+  background: var(--surface-card); border: 1px solid var(--rule); border-radius: 6px;
+  overflow: hidden;
+}
+th, td { text-align: left; padding: 0.62rem 0.85rem; border-bottom: 1px solid var(--rule); color: var(--text-secondary); }
+thead th { background: var(--surface); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.03em; text-transform: uppercase; color: var(--text); }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: rgba(20, 18, 15, 0.02); }
+.subtitle { color: var(--muted); font-size: 1.08rem; line-height: 1.55; margin: 0 0 1rem; }
+.meta { font-family: var(--font-mono); color: var(--muted); font-size: 0.82rem; margin: 0; letter-spacing: 0.01em; }
+.lede { font-size: 1.15rem; line-height: 1.6; }
+
+/* Provenance badges — unified with anavindlabs.com */
+.badge-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.85rem; }
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: 4px;
+  font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500;
+  letter-spacing: 0.025em; text-transform: uppercase; white-space: nowrap;
+  background: var(--surface); color: var(--text-secondary); border: 1px solid var(--rule-strong);
+}
+.badge-measured { background: var(--accent-bg); color: var(--accent); border-color: var(--accent-border); }
+.badge-modeled { background: var(--modeled-bg); color: var(--modeled); border-color: var(--modeled-border); }
+.badge-negative { background: var(--negative-bg); color: var(--negative); border-color: var(--negative-border); }
+.badge-merged { background: var(--merged-bg); color: var(--merged); border-color: var(--merged-border); }
+
+/* Footnotes */
+.footnotes {
+  margin-top: 2.5rem; padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.86rem; line-height: 1.6; color: var(--muted);
+}
+.footnotes ol { padding-left: 1.25rem; margin: 0; color: var(--muted); }
+.footnotes li { margin: 0 0 0.55rem; }
+.footnotes p { margin: 0; color: var(--muted); }
+.footnotes code { font-size: 0.82em; }
+sup a.footnote {
+  font-family: var(--font-mono); font-size: 0.72em; font-weight: 600;
+  padding: 0 0.12rem; border-bottom: none;
+}
+a.reversefootnote { border-bottom: none; font-family: var(--font-mono); margin-left: 0.2rem; }
+
 footer.page-footer {
-  margin-top: 0; padding: 2rem 0 4rem; border-top: 1px solid var(--rule);
+  margin-top: 0; padding: 2rem 0 3.5rem; border-top: 1px solid var(--rule);
   color: var(--muted); font-size: 0.875rem; text-align: center;
 }
 footer.page-footer a { color: var(--accent); }
-footer.page-footer p { max-width: 640px; margin: 0 auto 1rem; }
+footer.page-footer p { max-width: 680px; margin: 0 auto 0.65rem; color: var(--muted); }
 </style>
 </head>
 <body>
 
 <nav class="site-nav">
   <div class="site-nav-inner">
-    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span>{{ site.title }}</span>
+      <span class="brand-sub">Notes</span>
+    </a>
     <div class="nav-links">
       <a href="{{ '/about/' | relative_url }}">About</a>
+      <a href="https://anavindlabs.com/" target="_blank" rel="noopener">Anavind Labs<span class="nav-ext">↗</span></a>
+      <a href="{{ '/feed.xml' | relative_url }}" aria-label="RSS Feed" title="RSS Feed">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20C5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1Z"/></svg>
+      </a>
       <a href="https://github.com/Aravind0403" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
         <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
       </a>
